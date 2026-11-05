@@ -7,6 +7,7 @@ use Escorp\YmApiClient\Api\Campaigns\CampaignsApi;
 use Escorp\YmApiClient\Api\Products\CategoriesApi;
 use Escorp\YmApiClient\Api\Orders\OrdersApi;
 
+
 class YmApiClient
 {
     public PingApi $ping;
