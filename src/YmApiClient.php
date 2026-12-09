@@ -5,6 +5,7 @@ namespace Escorp\YmApiClient;
 use Escorp\YmApiClient\Api\Common\PingApi;
 use Escorp\YmApiClient\Api\Campaigns\CampaignsApi;
 use Escorp\YmApiClient\Api\Products\CategoriesApi;
+use Escorp\YmApiClient\Api\Products\OffersApi;
 use Escorp\YmApiClient\Api\Orders\OrdersApi;
 
 
@@ -16,12 +17,15 @@ class YmApiClient
 
     public CategoriesApi $categoriesApi;
 
+    public OffersApi $offersApi;
+
     public OrdersApi $ordersApi;
 
     public function __construct(
             PingApi $ping,
             CampaignsApi $campaigns,
             CategoriesApi $categoriesApi,
+            OffersApi $offersApi,
             OrdersApi $ordersApi
     ) {
         $this->ping = $ping;
@@ -29,6 +33,8 @@ class YmApiClient
         $this->campaignsApi = $campaigns;
 
         $this->categoriesApi = $categoriesApi;
+
+        $this->offersApi = $offersApi;
 
         $this->ordersApi = $ordersApi;
     }
@@ -65,6 +71,16 @@ class YmApiClient
     public function categoriesApi(): CategoriesApi
     {
         return $this->categoriesApi;
+    }
+
+    /**
+     * Товары
+     *
+     * @return OffersApi
+     */
+    public function offersApi(): OffersApi
+    {
+        return $this->offersApi;
     }
 
     /**

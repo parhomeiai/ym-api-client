@@ -11,6 +11,7 @@ use Psr\Http\Client\ClientInterface;
 use Escorp\YmApiClient\Api\Common\PingApi;
 use Escorp\YmApiClient\Api\Campaigns\CampaignsApi;
 use Escorp\YmApiClient\Api\Products\CategoriesApi;
+use Escorp\YmApiClient\Api\Products\OffersApi;
 use Escorp\YmApiClient\Api\Orders\OrdersApi;
 
 use Escorp\YmApiClient\Auth\StaticTokenProvider;
@@ -61,6 +62,8 @@ final class YmApiClientFactory
 
         $categoriesApi = new CategoriesApi($guzzleHttpClient, $tokenProvider, $baseUrl);
 
+        $offersApi = new OffersApi($guzzleHttpClient, $tokenProvider, $baseUrl);
+
         $ordersApi = new OrdersApi($guzzleHttpClient, $tokenProvider, $baseUrl);
 
         //Root client
@@ -68,6 +71,7 @@ final class YmApiClientFactory
                     $pingApi,
                     $campaignsApi,
                     $categoriesApi,
+                    $offersApi,
                     $ordersApi
                 );
     }
