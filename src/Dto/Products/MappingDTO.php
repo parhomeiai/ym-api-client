@@ -7,34 +7,54 @@ namespace Escorp\YmApiClient\Dto\Products;
  */
 class MappingDTO {
 
+    public array $data;
+
     /**
-     * Идентификатор категории.
+     * Идентификатор карточки на Маркете
      * @var int|null
      */
-    public ?int $offerId;
+    public ?int $marketSku;
 
     /**
-     * Название категории.
+     * Название карточки товара.
      * @var string|null
      */
-    public ?string $name;
+    public ?string $marketSkuName;
 
     /**
-     * Дочерние категории.
-     * @var array | CategoryDTO[]
+     * Название модели на Маркете.
+     * @deprecated since version 12.10.2026.
+     * @var string|null
      */
-    public array $children = [];
+    public ?string $marketModelName;
+
+    /**
+     * Идентификатор категории на Маркете, в которую попал товар.
+     * @var int|null
+     */
+    public ?int $marketCategoryId;
+
+    /**
+     * Название категории карточки на Маркете.
+     * @var string|null
+     */
+    public ?string $marketCategoryName;
 
     /**
      *
-     * @param int|null $id
-     * @param string|null $name
-     * @param array $children
+     * @param array $data
+     * @param int|null $marketSku
+     * @param string|null $marketSkuName
+     * @param string|null $marketModelName
+     * @param int|null $marketCategoryId
+     * @param string|null $marketCategoryName
      */
-    function __construct(?int $id, ?string $name, array $children) {
-        $this->id = $id;
-        $this->name = $name;
-        $this->children = $children;
+    function __construct(?int $marketSku, ?string $marketSkuName, ?string $marketModelName, ?int $marketCategoryId, ?string $marketCategoryName) {
+        $this->marketSku = $marketSku;
+        $this->marketSkuName = $marketSkuName;
+        $this->marketModelName = $marketModelName;
+        $this->marketCategoryId = $marketCategoryId;
+        $this->marketCategoryName = $marketCategoryName;
     }
 
     /**
@@ -45,16 +65,16 @@ class MappingDTO {
      */
     public static function fromArray(array $data): self
     {
-        $children = [];
-
-        foreach($data['children'] ?? [] as $category){
-            $children[] = self::fromArray($category);
-        }
-
-        return new self(
-            isset($data['id']) ? (int)$data['id'] : null,
-            isset($data['name']) ? (string)$data['name'] : null,
-            $children
+        $mappingDTO = new self(
+            isset($data['marketSku']) ? (int)$data['marketSku'] : null,
+            $data['marketSkuName'] ?? null,
+            $data['marketModelName'] ?? null,
+            $data['marketCategoryId'] ?? null,
+            $data['marketCategoryName'] ?? null
         );
+
+        $mappingDTO->data = $data;
+
+        return $mappingDTO;
     }
 }
